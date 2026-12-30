@@ -43,8 +43,8 @@ class Command(BaseCommand):
     def handle(self, **options):
         # Online, every sample login gets this one password instead of the known ones.
         secret = os.getenv("DEMO_PASSWORD", "")
-        if not settings.DEBUG and (len(secret) < 12 or "demo-2026" in secret):
-            raise CommandError("The sample passwords are public. Online, set DEMO_PASSWORD to a password of your own with 12 or more letters.")
+        if not settings.DEBUG and (len(secret) < 8 or "demo-2026" in secret):
+            raise CommandError("The sample passwords are public. Online, set DEMO_PASSWORD to a password of your own with 8 or more characters.")
         if Student.objects.exists():
             self.stdout.write("There are students already, so nothing was changed.")
             return

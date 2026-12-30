@@ -146,7 +146,7 @@ Branches change certificates and ID cards only. Fees, classes and reports are sh
 1. In Vercel choose **Add New, Project** and import this repository. The settings are in `vercel.json`.
 2. Under **Storage**, create a Neon Postgres database and connect it to the project. This sets `DATABASE_URL`. Keep it in the same region as the site.
 3. Under **Settings, Environment Variables**, choose one:
-   - **Sample school:** `DEMO_PASSWORD`, your own password with 12 or more characters. All sample logins get it. The passwords listed above never work online.
+   - **Sample school:** `DEMO_PASSWORD`, your own password with 8 or more characters. All sample logins get it. A short one is easy to guess, so use it only with the sample school, never with real student records. The passwords listed above never work online.
    - **Real school:** `DJANGO_SUPERUSER_USERNAME` and `DJANGO_SUPERUSER_PASSWORD` for the first admin.
 4. Deploy again. Every push to the main branch then updates the site and its database.
 
