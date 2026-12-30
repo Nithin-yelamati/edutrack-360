@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Settings{% endblock %}
+{% block content %}<div class="head"><h1>School settings</h1><div class="row"><a class="btn" href="{% url 'staff_list' %}">Staff and permissions</a><a class="btn" href="{% url 'activity' %}">Activity log</a></div></div>
+<form method="post" class="frame"><div class="pad">{% csrf_token %}<div class="fields">{% for f in form %}{% include "part/field.html" %}{% endfor %}</div><div class="actions"><button class="btn main">Save settings</button></div></div></form>{% endblock %}

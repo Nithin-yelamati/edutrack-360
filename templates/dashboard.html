@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% load money %}{% block title %}Today{% endblock %}
+{% block content %}
+<div class="today">
+  <div><h1 style="font-size:22px">Fees due as of {{ now|date:"j F Y" }}</h1>
+    <p class="big" style="margin:12px 0">{{ due|inr }}</p>
+    <p>{{ late_count }} student{{ late_count|pluralize }} ha{{ late_count|pluralize:"s,ve" }} fees due. {% if due_today %}{{ due_today|inr }} of it falls due today.{% endif %}</p>
+    <div class="actions" style="margin-top:20px">{% if my_categories %}<a class="btn main" href="{% url 'messages' %}">Messages to send{% if message_count %} ({{ message_count }}){% endif %}</a>{% endif %}<a class="btn" href="{% url 'student_new' %}">Add a student</a></div>
+  </div>
+  <dl class="facts">
+    <div><dt>Received today</dt><dd>{{ today_total|inr }}</dd></div><div><dt>Received this month</dt><dd>{{ month_total|inr }}</dd></div>
+    <div><dt>Received for {{ year }}</dt><dd>{{ year_paid|inr }}</dd></div><div><dt>Total fees for {{ year }}</dt><dd>{{ year_total|inr }}</dd></div>
+    <div><dt>Falling due in 7 days</dt><dd>{{ week|inr }}</dd></div><div><dt>Share received</dt><dd>{{ year_paid|pct:year_total }}%</dd></div>
+  </dl>
+</div>
+{% if pending %}<section><div class="section-head"><h2>UPI payments to check</h2><a href="{% url 'payments' %}">See all {{ pending_count }}</a></div>
+<table class="stack"><tbody>{% for p in pending %}<tr><td><a class="who" href="{% url 'student' p.enrollment.student_id %}">{{ p.enrollment.student.name }}</a><span class="sub">UTR {{ p.reference }}</span></td><td class="num" data-l="Amount">{{ p.amount|inr }}</td>
+<td class="right"><a class="btn slim" href="{% url 'payments' %}">Check</a></td></tr>{% endfor %}</tbody></table></section>{% endif %}
+<section class="two">
+  <div><div class="section-head"><h2>Received in the last 14 days</h2><strong>{{ days_total|inr }}</strong></div>
+    <div class="days">{% for d in days %}<div title="{{ d.day|date:'j M' }}: {{ d.amount|inr }}"><i style="height:{{ d.h }}%"></i></div>{% endfor %}</div>
+    <div class="daynames" aria-hidden="true">{% for d in days %}<span>{{ d.day|date:"j" }}</span>{% endfor %}</div></div>
+  <div><div class="section-head"><h2>Most due</h2><a href="{% url 'students' %}?show=due">See everyone</a></div>
+    <table><tbody>{% for e in late %}<tr><td><a class="who" href="{% url 'student' e.student_id %}">{{ e.student.name }}</a> <span class="soft">{{ e.class_label }}</span></td><td class="num">{{ e.due_now|inr }}</td></tr>
+    {% empty %}<tr><td class="empty">Nobody has fees due today.</td></tr>{% endfor %}</tbody></table></div>
+</section>
+<section class="two">
+  <div><h2 style="margin-bottom:10px">By class</h2>{% for c in classes %}<div class="meter"><strong>{{ c.name }}</strong><div class="bar" role="img" aria-label="{{ c.paid|pct:c.total }}% received"><i style="width:{{ c.paid|pct:c.total }}%"></i></div><span class="num">{{ c.paid|pct:c.total }}% in{% if c.due %}, <span class="bad">{{ c.due|inr }} due</span>{% endif %}</span></div>{% empty %}<p class="empty">Add students to see their classes here.</p>{% endfor %}</div>
+  <div><h2 style="margin-bottom:10px">By fee</h2>{% for h in heads %}<div class="meter"><strong>{{ h.category__name }}</strong><div class="bar" role="img" aria-label="{{ h.paid|pct:h.total }}% received"><i style="width:{{ h.paid|pct:h.total }}%"></i></div><span class="num">{{ h.paid|inr }} of {{ h.total|inr }}</span></div>{% endfor %}</div>
+</section>
+<p class="actions"><a class="btn slim" href="{% url 'export_dues' %}?show=due">Download dues (CSV)</a><a class="btn slim" href="{% url 'export_payments' %}">Download payments (CSV)</a></p>
+{% endblock %}

@@ -1,0 +1,19 @@
+databases:
+  - name: school-fees-db
+    plan: free
+services:
+  - type: web
+    name: school-fees
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn school.wsgi:application --log-file -
+    envVars:
+      - {key: DEBUG, value: "false"}
+      - {key: SECRET_KEY, generateValue: true}
+      - {key: ALLOWED_HOSTS, value: ".onrender.com"}
+      - {key: DATABASE_URL, fromDatabase: {name: school-fees-db, property: connectionString}}
+      - {key: SITE_URL, sync: false}
+      - {key: CSRF_TRUSTED_ORIGINS, sync: false}
+      - {key: DJANGO_SUPERUSER_USERNAME, sync: false}
+      - {key: DJANGO_SUPERUSER_PASSWORD, sync: false}

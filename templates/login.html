@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block body %}sky" style="--sky:520px{% endblock %}{% block login %}{% endblock %}
+{% block content %}<div style="max-width:440px;margin:24px auto 0">
+{% include "part/muggu.html" %}
+<h1 style="text-align:center;margin:20px 0 26px">Log in</h1>
+<form method="post" class="frame"><div class="pad">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+{% if form.errors %}<div class="msg error">That username and password do not match.</div>{% endif %}
+<div class="fields one">{% include "part/field.html" with f=form.username %}{% include "part/field.html" with f=form.password %}</div>
+<div class="actions"><button class="btn main" style="flex:1">Log in</button></div>
+<p class="help" style="margin-top:18px">Parents: your username is the mobile number you gave the school. For a password, contact the school office.</p>
+</div></form></div>{% endblock %}

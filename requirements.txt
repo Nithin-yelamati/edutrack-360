@@ -1,0 +1,13 @@
+Django>=5.2,<5.3
+whitenoise
+segno
+reportlab>=4.4
+uharfbuzz
+openpyxl
+pillow
+pypdf[crypto]
+python-dotenv
+dj-database-url
+psycopg[binary]
+gunicorn; sys_platform != "win32"
+tzdata

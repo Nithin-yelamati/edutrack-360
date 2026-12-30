@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load money %}{% block title %}Students{% endblock %}
+{% block content %}<div class="head"><div><h1>Students</h1><p>{{ page.paginator.count }} in {{ year }}</p></div><a class="btn main" href="{% url 'student_new' %}">Add a student</a></div>
+<form class="filters"><input type="search" name="q" value="{{ request.GET.q }}" placeholder="Name, admission number or phone" aria-label="Search">
+<select name="class" aria-label="Class"><option value="">All classes</option>{% for c in classes %}<option value="{{ c.pk }}" {% if request.GET.class == c.pk|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+<select name="show" aria-label="Dues"><option value="">Everyone</option><option value="due" {% if request.GET.show == 'due' %}selected{% endif %}>Fees due</option><option value="clear" {% if request.GET.show == 'clear' %}selected{% endif %}>Nothing due</option></select>
+<button class="btn">Search</button><a class="btn" href="{% url 'export_dues' %}?{{ query }}">Download CSV</a></form>
+{% if page %}<table class="stack"><thead><tr><th>Student</th><th>Class</th><th>Plan</th><th class="num">Year's fees</th><th class="num">Paid</th><th class="num">Due now</th></tr></thead><tbody>
+{% for e in page %}<tr><td><a class="who" href="{% url 'student' e.student_id %}">{{ e.student.name }}</a><span class="sub">{{ e.student.admission_no }}, {{ e.student.parent_name }}</span></td><td data-l="Class">{{ e.class_label }}</td><td data-l="Plan">{{ e.plan }}</td><td class="num" data-l="Year's fees">{{ e.total|inr }}</td><td class="num" data-l="Paid">{{ e.paid_total|inr }}</td><td class="num" data-l="Due now">{% if e.due_now %}<strong class="bad">{{ e.due_now|inr }}</strong>{% else %}<span class="ok">Nothing</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table>{% include "part/pager.html" %}{% else %}<p class="empty">No students match. Clear the search, or add a student.</p>{% endif %}
+{% if left %}<details class="gap"><summary>Students who have left ({{ left|length }})</summary><ul>{% for x in left %}<li><a href="{% url 'student' x.pk %}">{{ x }}</a></li>{% endfor %}</ul></details>{% endif %}
+{% endblock %}

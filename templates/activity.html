@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Activity{% endblock %}
+{% block content %}<div class="head"><h1>Activity log</h1></div><table class="stack"><thead><tr><th>What happened</th><th>Who</th><th>When</th></tr></thead><tbody>{% for a in page %}<tr><td>{{ a.action }}</td><td data-l="Who">{{ a.user.first_name|default:a.user|default:"System" }}</td><td data-l="When" class="nowrap">{{ a.created_at|date:"j M Y, g:i A" }}</td></tr>{% empty %}<tr><td class="empty">Nothing yet.</td></tr>{% endfor %}</tbody></table>{% include "part/pager.html" %}{% endblock %}

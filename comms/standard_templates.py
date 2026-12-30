@@ -1,0 +1,86 @@
+"""The standard messages, in English, Telugu and Hindi. Admins can edit them on the site.
+
+Filled in automatically: {parent} {student} {class} {date} {amount} {due_date} {link} {school} {percent} {certificate}
+Typed by staff when a message needs them: {details} {time} {book} {return_date} {fine}
+"""
+E = "Dear {parent},\n\n", "\n\n{school}"
+T = "నమస్తే {parent} గారు,\n\n", "\n\n{school}"
+H = "नमस्ते {parent} जी,\n\n", "\n\n{school}"
+
+STANDARD = [  # category, kind, name, English, Telugu, Hindi
+    ("ATTENDANCE", "absent", "Student absent",
+     "{student} ({class}) is absent from school today, {date}. If you did not know about this, please call the school office.",
+     "{student} ({class}) ఈ రోజు ({date}) స్కూల్‌కు రాలేదు. ఈ విషయం మీకు తెలియకపోతే దయచేసి స్కూల్ ఆఫీసుకు ఫోన్ చేయండి.",
+     "{student} ({class}) आज ({date}) स्कूल में अनुपस्थित है। यदि आपको इसकी जानकारी नहीं है, तो कृपया स्कूल कार्यालय में फ़ोन करें।"),
+    ("ATTENDANCE", "late", "Late arrival",
+     "{student} ({class}) reached school late today, {date}, at {time}.",
+     "{student} ({class}) ఈ రోజు ({date}) స్కూల్‌కు ఆలస్యంగా వచ్చారు. వచ్చిన సమయం: {time}.",
+     "{student} ({class}) आज ({date}) स्कूल देर से पहुँचे। पहुँचने का समय: {time}।"),
+    ("ATTENDANCE", "early", "Early leave",
+     "{student} ({class}) left school early today, {date}, at {time}.",
+     "{student} ({class}) ఈ రోజు ({date}) స్కూల్ నుండి ముందుగా వెళ్లారు. వెళ్లిన సమయం: {time}.",
+     "{student} ({class}) आज ({date}) स्कूल से जल्दी चले गए। जाने का समय: {time}।"),
+    ("ATTENDANCE", "low_attendance", "Low attendance",
+     "The attendance of {student} ({class}) is {percent}, below the school's minimum. Please make sure they come to school regularly.",
+     "{student} ({class}) హాజరు {percent} మాత్రమే ఉంది. ఇది స్కూల్ కనీస హాజరు కంటే తక్కువ. దయచేసి ప్రతి రోజు స్కూల్‌కు పంపండి.",
+     "{student} ({class}) की उपस्थिति {percent} है, जो स्कूल की न्यूनतम सीमा से कम है। कृपया उन्हें नियमित रूप से स्कूल भेजें।"),
+    ("FEES", "fee_soon", "Fee due date",
+     "The next school fee for {student} ({class}) is {amount}, due by {due_date}.\n\nPay here: {link}",
+     "{student} ({class}) తదుపరి స్కూల్ ఫీజు {amount}. చెల్లించాల్సిన చివరి తేదీ: {due_date}.\n\nఇక్కడ చెల్లించండి: {link}",
+     "{student} ({class}) की अगली स्कूल फ़ीस {amount} है। अंतिम तारीख: {due_date}।\n\nयहाँ भुगतान करें: {link}"),
+    ("FEES", "fee_due", "Pending fee",
+     "School fees of {amount} are pending for {student} ({class}).\n\nPay here: {link}\n\nIf you have already paid, please ignore this message.",
+     "{student} ({class}) స్కూల్ ఫీజు {amount} చెల్లించాల్సి ఉంది.\n\nఇక్కడ చెల్లించండి: {link}\n\nఇప్పటికే చెల్లించి ఉంటే ఈ మెసేజ్‌ను పట్టించుకోకండి.",
+     "{student} ({class}) की स्कूल फ़ीस {amount} बकाया है।\n\nयहाँ भुगतान करें: {link}\n\nयदि आप भुगतान कर चुके हैं, तो इस संदेश पर ध्यान न दें।"),
+    ("FEES", "fee_paid", "Payment received",
+     "We have received {amount} towards the school fees of {student} ({class}). Thank you.\n\nYour receipt: {link}",
+     "{student} ({class}) స్కూల్ ఫీజు {amount} మాకు అందింది. ధన్యవాదాలు.\n\nమీ రసీదు: {link}",
+     "{student} ({class}) की स्कूल फ़ीस {amount} हमें मिल गई है। धन्यवाद।\n\nआपकी रसीद: {link}"),
+    ("LIBRARY", "book_soon", "Book return date",
+     "The library book \"{book}\" taken by {student} ({class}) should be returned by {return_date}.",
+     "{student} ({class}) తీసుకున్న లైబ్రరీ పుస్తకం \"{book}\" ను {return_date} లోపు తిరిగి ఇవ్వాలి.",
+     "{student} ({class}) द्वारा ली गई लाइब्रेरी की पुस्तक \"{book}\" {return_date} तक लौटानी है।"),
+    ("LIBRARY", "book_over", "Overdue book and fine",
+     "The library book \"{book}\" taken by {student} ({class}) was due on {return_date}. The fine up to {date} is {fine}. Please send the book to school.",
+     "{student} ({class}) తీసుకున్న లైబ్రరీ పుస్తకం \"{book}\" ను {return_date} నాటికి ఇవ్వాల్సి ఉంది. {date} వరకు జరిమానా {fine}. దయచేసి పుస్తకాన్ని స్కూల్‌కు పంపండి.",
+     "{student} ({class}) द्वारा ली गई लाइब्रेरी की पुस्तक \"{book}\" {return_date} तक लौटानी थी। {date} तक का जुर्माना {fine} है। कृपया पुस्तक स्कूल भेजें।"),
+    ("ACADEMICS", "exam", "Exam dates",
+     "Exam dates for {student} ({class}):\n{details}", "{student} ({class}) పరీక్ష తేదీలు:\n{details}",
+     "{student} ({class}) की परीक्षा की तारीखें:\n{details}"),
+    ("ACADEMICS", "result", "Results",
+     "Results for {student} ({class}) are ready.\n{details}", "{student} ({class}) పరీక్ష ఫలితాలు వచ్చాయి.\n{details}",
+     "{student} ({class}) के परीक्षा परिणाम आ गए हैं।\n{details}"),
+    ("ACADEMICS", "homework", "Homework",
+     "Homework for {student} ({class}), {date}:\n{details}", "{student} ({class}) హోంవర్క్, {date}:\n{details}",
+     "{student} ({class}) का होमवर्क, {date}:\n{details}"),
+    ("TRANSPORT", "bus_delay", "Bus delay",
+     "The school bus for {student} ({class}) is running late today, {date}. Expected time: {time}.\n{details}",
+     "{student} ({class}) స్కూల్ బస్సు ఈ రోజు ({date}) ఆలస్యంగా వస్తుంది. వచ్చే సమయం: {time}.\n{details}",
+     "{student} ({class}) की स्कूल बस आज ({date}) देर से आएगी। अनुमानित समय: {time}।\n{details}"),
+    ("TRANSPORT", "route_change", "Route change",
+     "The bus route for {student} ({class}) is changing from {date}.\n{details}",
+     "{student} ({class}) బస్సు రూటు {date} నుండి మారుతుంది.\n{details}",
+     "{student} ({class}) का बस मार्ग {date} से बदल रहा है।\n{details}"),
+    ("GENERAL", "holiday", "Holiday",
+     "The school will be closed on {date}.\n{details}", "{date} న స్కూల్‌కు సెలవు.\n{details}",
+     "{date} को स्कूल में छुट्टी रहेगी।\n{details}"),
+    ("GENERAL", "announcement", "Announcement", "{details}", "{details}", "{details}"),
+    ("GENERAL", "meeting", "Parent meeting",
+     "Please come to the parents' meeting for {student} ({class}) on {date} at {time}.\n{details}",
+     "{student} ({class}) తల్లిదండ్రుల సమావేశానికి {date} న {time} కు దయచేసి రండి.\n{details}",
+     "कृपया {student} ({class}) की अभिभावक बैठक में {date} को {time} बजे आएँ।\n{details}"),
+    ("GENERAL", "cert_ready", "Certificate ready",
+     "The {certificate} for {student} ({class}) is ready. Please collect it from the school office. If you have a parent login, you can also see it there.",
+     "{student} ({class}) కోసం {certificate} సిద్ధంగా ఉంది. దయచేసి స్కూల్ ఆఫీసు నుండి తీసుకోండి. మీకు లాగిన్ ఉంటే అక్కడ కూడా చూడవచ్చు.",
+     "{student} ({class}) का {certificate} तैयार है। कृपया स्कूल कार्यालय से ले लें। यदि आपके पास लॉगिन है, तो वहाँ भी देख सकते हैं।"),
+    ("EMERGENCY", "closure", "Urgent school closure",
+     "URGENT: The school is closed on {date}.\n{details}", "అత్యవసరం: {date} న స్కూల్ మూసివేయబడింది.\n{details}",
+     "अत्यंत आवश्यक: {date} को स्कूल बंद है।\n{details}"),
+    ("EMERGENCY", "safety", "Safety notice",
+     "URGENT SAFETY NOTICE:\n{details}", "అత్యవసర భద్రతా సమాచారం:\n{details}", "आवश्यक सुरक्षा सूचना:\n{details}"),
+]
+
+
+def rows():
+    for category, kind, name, en, te, hi in STANDARD:
+        yield dict(category=category, kind=kind, name=name, en=en.join(E), te=te.join(T), hi=hi.join(H))

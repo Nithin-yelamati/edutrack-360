@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load money %}{% block title %}Pay fees{% endblock %}
+{% block meta %}<meta name="robots" content="noindex"><meta name="referrer" content="same-origin">{% endblock %}
+{% block login %}{% endblock %}
+{% block content %}<div class="paygrid"><div>
+<h1 style="font-size:24px">{{ e.student.name }}, {{ e.class_label }}</h1>
+<p class="big" style="margin:12px 0">{{ e.due_now|inr }}</p>
+<p>{% if e.due_now %}due now.{% else %}Nothing is due today.{% endif %} {% if e.balance %}The balance for {{ e.year }} is {{ e.balance|inr }}.{% if not e.due_now and next %} The next payment is by {{ next.due_date|date:"j F Y" }}.{% endif %}{% else %}Fees for {{ e.year }} are fully paid.{% endif %}</p>
+{% for p in waiting %}<div class="note" style="margin-top:16px">{{ p.amount|inr }} with UTR {{ p.reference }} is waiting for the school to check it.</div>{% endfor %}
+</div>
+{% if e.balance %}<aside class="frame"><div class="pad">
+{% if upi %}<div class="qrbox"><img class="qr" data-qr="{% url 'pay_qr' token %}" data-max="{{ e.balance }}" src="{% url 'pay_qr' token %}?amount={{ amount }}" alt="UPI QR code for {{ amount|inr }}"><p><strong data-qr-label>Scan to pay {{ amount|inr }}</strong></p><p class="small soft">Paying to {{ school.upi_id }}</p></div>
+<p style="margin:14px 0"><a class="btn main" style="width:100%" data-upi href="{{ upi }}">Pay {{ amount|inr }} in a UPI app</a></p>
+{% if e.due_now and e.due_now != e.balance %}<p class="small">{% if amount == e.balance %}<a href="?amount={{ e.due_now }}">Pay only what is due, {{ e.due_now|inr }}</a>{% else %}<a href="?amount={{ e.balance }}">Pay the whole year, {{ e.balance|inr }}</a>{% endif %}</p>{% endif %}
+<h2 style="margin:26px 0 6px">After you pay</h2><p class="soft small" style="margin-bottom:16px">Send us the reference number from your UPI app so we can find the payment and make your receipt.</p>
+<form method="post" data-once>{% csrf_token %}<div class="fields one">{% for f in form %}{% include "part/field.html" %}{% endfor %}</div><div class="actions"><button type="submit" class="btn main" style="flex:1">Send to the school</button></div></form>
+{% else %}<h2>Pay at the school office</h2><p class="soft" style="margin-top:8px">Online payment is not set up yet.{% if school.phone %} Call {{ school.phone }}.{% endif %}</p>{% endif %}</div></aside>{% endif %}
+<div class="rest">{% if receipts %}<section><h2>Receipts</h2>{% for p in receipts %}<div class="inst"><div><strong>{{ p.amount|inr }}</strong><span class="sub">{{ p.paid_on|date:"j M Y" }}, {{ p.receipt_no }}</span></div><a class="btn slim" href="{% url 'pay_receipt' token p.pk %}" target="_blank">PDF receipt</a></div>{% endfor %}</section>{% endif %}
+<section><h2>All payments this year</h2>{% for i in installments %}<div class="inst"><div><strong>{{ i.label }}</strong><span class="sub">by {{ i.due_date|date:"j M Y" }}. {% for l in i.lines.all %}{{ l.category }}{% if not forloop.last %}, {% endif %}{% endfor %}</span></div><div class="right">{{ i.amount|inr }}<br><span class="tag {{ i.status }}">{{ i.status_label }}</span></div></div>{% endfor %}</section>
+</div></div>{% endblock %}

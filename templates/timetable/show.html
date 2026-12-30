@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="head"><div><h1>{{ title }}</h1><p>Weekly timetable, {{ year }}</p></div><div class="row"><a class="btn" href="?pdf=1" target="_blank">PDF</a>{% if admin and kind == 'class' %}<a class="btn main" href="{% url 'build' who.pk %}">Build</a>{% endif %}</div></div>{% if admin %}{% include "timetable/tabs.html" %}{% endif %}{% include "timetable/week.html" %}{% endblock %}

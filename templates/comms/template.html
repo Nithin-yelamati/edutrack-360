@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Template{% endblock %}
+{% block content %}<div class="head"><h1>{% if t %}{{ t }}{% else %}New template{% endif %}</h1></div>{% include "comms/tabs.html" %}
+<form method="post" class="frame"><div class="pad">{% csrf_token %}<fieldset {% if not editable %}disabled{% endif %}><div class="fields">{% for f in form %}{% include "part/field.html" %}{% endfor %}</div></fieldset><p class="help" style="margin-top:14px">Fields you can use: {% for k in known %}{{ "{" }}{{ k }}{{ "}" }} {% endfor %}</p>
+<div class="actions">{% if editable %}<button class="btn main">Save template</button>{% endif %}<a class="btn" href="{% url 'templates' %}">Go back</a>{% if t and not t.kind and editable %}<button class="btn link bad" name="delete" value="1" formnovalidate>Delete</button>{% endif %}</div></div></form>{% endblock %}

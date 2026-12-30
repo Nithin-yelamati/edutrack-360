@@ -1,0 +1,7 @@
+<nav class="tabs" aria-label="Fee setup">
+{% with u=request.resolver_match.url_name %}
+<a href="{% url 'setup' %}" {% if u == 'setup' or u == 'structure' %}aria-current="page"{% endif %}>Class fees</a>
+<a href="{% url 'categories' %}" {% if u == 'categories' or u == 'category_edit' %}aria-current="page"{% endif %}>Fee categories</a>
+<a href="{% url 'plans' %}" {% if u == 'plans' or u == 'plan' %}aria-current="page"{% endif %}>Payment plans</a>
+<a href="{% url 'years' %}" {% if u == 'years' %}aria-current="page"{% endif %}>Academic years</a>
+{% endwith %}</nav>

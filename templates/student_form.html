@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% block content %}<div class="head"><h1>{{ title }}</h1></div>
+<form method="post" class="frame" data-once><div class="pad">{% csrf_token %}
+{% if form.non_field_errors or place.non_field_errors %}<div class="msg error">{{ form.non_field_errors }}{{ place.non_field_errors }}</div>{% endif %}
+<div class="fields">{% for f in form %}{% include "part/field.html" %}{% endfor %}</div>
+<h2 style="margin:34px 0 16px">Class and fees for {{ place.year }}</h2>
+<div class="fields">{% for f in place %}{% include "part/field.html" %}{% endfor %}</div>
+<div class="actions"><button type="submit" class="btn main">{% if student %}Save changes{% else %}Add student{% endif %}</button><a class="btn" href="{% if student %}{% url 'student' student.pk %}{% else %}{% url 'students' %}{% endif %}">Go back</a></div>
+</div></form>{% endblock %}

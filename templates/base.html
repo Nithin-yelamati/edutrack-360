@@ -1,0 +1,44 @@
+{% load static money %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}School fees{% endblock %} | {{ school.name }}</title>
+{% block meta %}{% endblock %}
+<link rel="icon" href="{% static 'favicon.svg' %}">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body %}sky{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="{% url 'landing' %}">{{ school.name }}</a>
+  {% if role == 'ADMIN' or role == 'ACCOUNTANT' or role == 'STAFF' %}
+  <nav class="menu wide" aria-label="Main">{% with p=request.path %}
+    {% if role != 'STAFF' %}<a href="{% url 'dashboard' %}" {% if p == '/dashboard/' %}aria-current="page"{% endif %}>Today</a>
+    <a href="{% url 'students' %}" {% if p|slice:":10" == '/students/' %}aria-current="page"{% endif %}>Students</a>
+    <a href="{% url 'payments' %}" {% if '/payments/' in p %}aria-current="page"{% endif %}>Payments{% if pending_count %}<span class="dot">{{ pending_count }}</span>{% endif %}</a>
+    {% endif %}
+    {% if my_categories %}<a href="{% url 'messages' %}" {% if '/messages/' in p %}aria-current="page"{% endif %}>Messages{% if message_count %}<span class="dot">{{ message_count }}</span>{% endif %}</a>{% endif %}
+    {% if 'ATTENDANCE' in my_categories %}<a href="{% url 'attendance' %}" {% if '/attendance/' in p %}aria-current="page"{% endif %}>Attendance</a>{% endif %}
+    {% if role == 'ADMIN' or user.teacher %}<a href="{% url 'exams' %}" {% if '/exams/' in p %}aria-current="page"{% endif %}>Exams</a>
+    <a href="{% if role == 'ADMIN' %}{% url 'timetable' %}{% else %}{% url 'my_day' %}{% endif %}" {% if '/timetable/' in p or '/my-day/' in p %}aria-current="page"{% endif %}>{% if role == 'ADMIN' %}Timetable{% else %}My day{% endif %}</a>{% endif %}
+    {% if cert_level %}<a href="{% url 'certificates' %}" {% if '/certificates/' in p or '/id-cards/' in p %}aria-current="page"{% endif %}>Certificates</a>{% endif %}
+    {% if 'LIBRARY' in my_categories %}<a href="{% url 'library' %}" {% if '/library/' in p %}aria-current="page"{% endif %}>Library</a>{% endif %}
+    {% if role == 'ADMIN' %}<a href="{% url 'teachers' %}" {% if '/school/' in p %}aria-current="page"{% endif %}>Teachers</a>
+    <a href="{% url 'setup' %}" {% if p|slice:":7" == '/setup/' %}aria-current="page"{% endif %}>Fee setup</a>
+    <a href="{% url 'school_settings' %}" {% if '/settings/' in p or '/activity/' in p %}aria-current="page"{% endif %}>Settings</a>{% endif %}
+  {% endwith %}</nav>
+  {% if years|length > 1 and role != 'STAFF' %}<form method="post" action="{% url 'choose_year' %}">{% csrf_token %}
+    <select name="year" aria-label="Academic year" data-autosubmit>{% for y in years %}<option value="{{ y.pk }}" {% if y == year %}selected{% endif %}>{{ y }}</option>{% endfor %}</select></form>{% endif %}
+  {% elif role == 'PARENT' %}<nav class="menu" aria-label="Main"><a href="{% url 'my_fees' %}">My children</a></nav>{% endif %}
+  {% if user.is_authenticated %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn slim">Log out</button></form>
+  {% else %}{% block login %}<a class="btn main slim" href="{% url 'login' %}">Log in</a>{% endblock %}{% endif %}
+</div></header>
+{% block hero %}{% endblock %}
+<main id="main"><div class="wrap">
+{% for m in messages %}<div class="msg {{ m.tags }}" role="status">{{ m }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</div></main>
+{% block foot %}{% endblock %}
+<script src="{% static 'js/app.js' %}"></script>
+</body></html>

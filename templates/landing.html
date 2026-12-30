@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% load money %}
+{% block title %}Fees{% endblock %}
+{% block body %}sky" style="--sky:640px{% endblock %}
+{% block content %}
+<div class="hero">
+  {% include "part/muggu.html" %}
+  <h1>School fees, clear from day one</h1>
+  <p class="lede">See what your child's year costs, choose how to pay it, and get a receipt every time.</p>
+  <div class="row"><a class="btn main" href="{% url 'login' %}">Pay my child's fees</a><a class="btn" href="#fees">See this year's fees</a></div>
+</div>
+{% if data.classes and data.plans %}
+<section id="fees" class="gap" style="margin-top:72px" aria-label="Fees for {{ fee_year }}">
+  <div class="frame">
+    <div class="lookup">
+      <div>
+        <h2>Fees for {{ fee_year }}</h2>
+        <div class="pills" id="pick-class" role="group" aria-label="Class">{% for c in data.classes %}<button type="button" value="{{ c.id }}">{{ c.name }}</button>{% endfor %}</div>
+        <p class="big" id="total" style="margin-top:30px;font-size:clamp(46px,6vw,68px)"></p>
+        <p class="soft" id="for-class" style="margin:6px 0 18px"></p>
+        <ul class="lines" id="fee-lines"></ul>
+        <div id="optional" style="margin-top:22px"><strong>Optional, only if you choose them</strong><ul class="lines" id="optional-lines"></ul></div>
+        <p class="soft small" id="admission" style="margin-top:16px"></p>
+      </div>
+      <div>
+        <h2>How would you like to pay?</h2>
+        <div class="pills" id="pick-plan" role="group" aria-label="Payment plan">{% for p in data.plans %}<button type="button" value="{{ p.id }}">{{ p.name }}</button>{% endfor %}</div>
+        <p style="margin:26px 0 6px;font-weight:600" id="due-count"></p>
+        <ul class="lines due" id="due-lines" tabindex="0" aria-label="Payment dates"></ul>
+      </div>
+    </div>
+  </div>
+  {{ data|json_script:"fee-data" }}
+</section>
+{% endif %}
+<section class="gap" style="margin-top:84px">
+  <h2 style="font-size:34px">Paying takes a minute</h2>
+  <ol class="steps">
+    <li><h3>Open your pay link</h3><p class="soft">It comes in the school's WhatsApp message. You can also log in with your phone number.</p></li>
+    <li><h3>Scan the QR code</h3><p class="soft">Any UPI app works. The amount is already filled in.</p></li>
+    <li><h3>Get your receipt</h3><p class="soft">Type in the UPI reference number. Once the office finds the payment, the PDF receipt is on the same page.</p></li>
+  </ol>
+</section>
+{% endblock %}
+{% block foot %}<footer class="band"><div class="wrap"><div><h3>{{ school.name }}</h3><p>{{ school.address }}</p></div>
+<div><p><a href="{% url 'verify' %}">Verify a certificate</a></p>{% if school.phone %}<p>Office: <a href="tel:{{ school.phone }}">{{ school.phone }}</a></p>{% endif %}{% if school.email %}<p><a href="mailto:{{ school.email }}">{{ school.email }}</a></p>{% endif %}</div></div></footer>{% endblock %}
