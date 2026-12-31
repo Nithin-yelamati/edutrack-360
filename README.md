@@ -2,6 +2,26 @@
 
 A website for running a school: fees, parent messages, attendance, exams, timetable, certificates and ID cards. Built with Django, like the VITS project. Logins: Admin, Accountant, Office staff or teacher, Parent.
 
+## Screenshots
+
+Every name, number and amount here is made up. It is the sample school that `seed_demo` creates.
+
+**Today: fees due, payments to check and what came in**
+
+![Dashboard with fees due, UPI payments to check and a 14-day chart](docs/images/dashboard.png)
+
+| Messages wait for staff to press Send | Weekly timetable |
+|---|---|
+| ![Messages waiting for approval](docs/images/messages.png) | ![Class 8 A weekly timetable](docs/images/timetable.png) |
+| **Exams and marks entry** | **Certificates with a QR code** |
+| ![Marks entry progress for each class](docs/images/exam.png) | ![A bonafide certificate ready to print](docs/images/certificate.png) |
+
+**What a parent sees on the phone**
+
+| Fees | Pay by UPI | Results |
+|---|---|---|
+| ![Fees for two children](docs/images/parent.png) | ![UPI QR code with the amount filled in](docs/images/pay.png) | ![Exam results with grade and rank](docs/images/child-results.png) |
+
 ## Start it on Windows
 
 1. Install Python 3.10 or newer from python.org and tick "Add to PATH".
